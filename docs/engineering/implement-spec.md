@@ -29,7 +29,10 @@ Everything lands on one branch. Each implementer:
 2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
-If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. When opening the draft and again before marking it ready, the agent checks each item against the tracker rules. A merge can close a repository's own ticket while only linking a shared spec that still needs integration testing. Without a PR it resolves only eligible items. Either way it reports outstanding work.
+The tracker sets the closing conditions for each item. The run reports outstanding work in both cases.
+
+- **With a PR.** If your tracker closes work through PRs or you request one, the agent opens a draft after the first merge. It checks each item then and again before marking the PR ready. A merge can close a repository's ticket while only linking a shared spec that still needs integration testing.
+- **Without a PR.** The agent resolves only items that already meet their conditions on the integration branch.
 
 Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
