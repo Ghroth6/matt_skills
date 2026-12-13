@@ -127,6 +127,14 @@ For only the 27 published skills, select the **Mattpocock Skills** group and lea
 
 This route installs editable files and works with Claude Code too. To update, run `npx skills@latest update`; re-run `add` to pick up newly added skills.
 
+To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+
+```bash
+npx skills@1.10.1 add https://github.com/Ghroth6/matt_skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` records the commit it came from.
+
 </canonical-block>
 
 Installation does not require cloning this repository first. The Codex-specific npx command is an optional shortcut; keep the general command available.
@@ -147,4 +155,4 @@ npx skills@latest update <name>
 
 </canonical-block>
 
-Use `skills@latest` in new installation commands.
+Use `skills@latest` in new installation commands unless the example pins the installer for a specific commit.
